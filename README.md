@@ -5,32 +5,38 @@
   <img alt="RustStratum" src=".github/assets/ruststratum-logo-horizontal-light.png" width="640">
 </picture>
 
-# RustStratum
+# Mining infrastructure, rebuilt in Rust.
 
-### A memory-safe Bitcoin Cash (BCH) Stratum server and mining pool, written in Rust
+BCH-first pools, relays and proxies. Memory-safe by design.
 
-Solo and proportional (PROP) pool · Stratum V1 · opt-in Stratum V2 · relay and proxy modes · HTTP API · signed webhooks
+<p>
+  <a href="#quickstart-preview"><img src=".github/assets/badges/rust.svg" alt="Rust 1.100" height="28"></a>
+  <a href="#why-ruststratum"><img src=".github/assets/badges/safety.svg" alt="Unsafe code forbidden" height="28"></a>
+  <a href="COPYING"><img src=".github/assets/badges/license.svg" alt="GPL-3.0-or-later" height="28"></a>
+  <br>
+  <a href="#why-ruststratum"><img src=".github/assets/badges/bch.svg" alt="BCH-first" height="28"></a>
+  <a href="#stratum-v2-opt-in"><img src=".github/assets/badges/stratum-v2.svg" alt="Stratum V2 opt-in" height="28"></a>
+  <a href="#project-status"><img src=".github/assets/badges/status.svg" alt="Heavy development" height="28"></a>
+</p>
 
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](COPYING)
-[![Rust 1.100](https://img.shields.io/badge/rust-1.100-orange.svg?logo=rust)](#quickstart-preview)
-[![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-success.svg)](#why-ruststratum)
-[![Bitcoin Cash](https://img.shields.io/badge/Bitcoin%20Cash-BCH-0AC18E.svg)](#why-ruststratum)
-[![Stratum V1](https://img.shields.io/badge/Stratum-V1-informational.svg)](#why-ruststratum)
-[![Stratum V2 opt-in](https://img.shields.io/badge/Stratum%20V2-opt--in-lightgrey.svg)](#stratum-v2-opt-in)
-[![Status: heavy development](https://img.shields.io/badge/status-heavy%20development-red.svg)](#project-status)
+<p>
+  <a href="#what-is-ruststratum">Overview</a> &nbsp;·&nbsp;
+  <a href="#architecture-at-a-glance">Architecture</a> &nbsp;·&nbsp;
+  <a href="#project-status">Status</a> &nbsp;·&nbsp;
+  <a href="#quickstart-preview">Quickstart</a> &nbsp;·&nbsp;
+  <a href="#support-development">Support</a>
+</p>
 
 </div>
 
 > [!WARNING]
-> ## 🚧 Under heavy development, not production-ready
+> **Under heavy development. Not production-ready.**
 >
 > RustStratum is a young project and is changing fast. APIs, configuration keys, CLI flags and on-disk formats can change without notice, and there are **no releases yet**.
 >
 > **Do not point real hashpower or real funds at it.** For production Bitcoin Cash mining today, use its proven sibling, **[CashStratum](https://github.com/cashstratum/cashstratum)**.
 >
-> ⭐ Star or watch this repository to follow along. This repository holds the README and license for now; source code and full documentation will be published here as each piece passes its public review.
-
----
+> This repository holds the README and license for now. Source code and full documentation will be published here as each piece passes its public review. Star or watch the repository to follow along.
 
 ## What is RustStratum?
 
@@ -40,14 +46,14 @@ It is written from the ground up in **Rust**, with `unsafe` code forbidden acros
 
 ## Why RustStratum?
 
-| | |
+| Capability | What it gives you |
 |---|---|
-| 🦀 **Memory-safe by design** | `unsafe` is forbidden workspace-wide. Each connection gets a bounded queue, session state is sharded, and the daemon fails closed. |
-| ⛏️ **BCH-first** | CashAddr and legacy address validation, BCHN `getblocktemplate` / `submitblock`, ZeroMQ `hashblock`, coinbase built in integer satoshis, BIP310/BIP320 version rolling. |
-| 🔀 **Seven operating modes** | `solo` and `pool` origins, authenticated TLS trunk edges (`passthrough`, `redirector`, `node`), and upstream aggregation (`proxy`, `userproxy`). |
-| 🧾 **Durable proof of every block** | `solve-record/v1` JSON records chained with SHA-256 and never deleted automatically, plus single-line JSON sharelogs. |
-| 🌐 **API and webhooks built in** | Authenticated REST and SSE under `/v1/*` with an OpenAPI 3.1 spec, plus a crash-safe outbox of HMAC-SHA256-signed webhooks with secret rotation. |
-| 🛠️ **Built for operators** | Hardened systemd units (`Type=notify` with a watchdog), `SIGHUP` reloads, zero-downtime listener handover, Prometheus `/metrics`, and the `ruststratum-ctl` management CLI. |
+| **Memory-safe by design** | `unsafe` is forbidden workspace-wide. Each connection gets a bounded queue, session state is sharded, and the daemon fails closed. |
+| **BCH-first** | CashAddr and legacy address validation, BCHN `getblocktemplate` / `submitblock`, ZeroMQ `hashblock`, coinbase built in integer satoshis, BIP310/BIP320 version rolling. |
+| **Seven operating modes** | `solo` and `pool` origins, authenticated TLS trunk edges (`passthrough`, `redirector`, `node`), and upstream aggregation (`proxy`, `userproxy`). |
+| **Durable proof of every block** | `solve-record/v1` JSON records chained with SHA-256 and never deleted automatically, plus single-line JSON sharelogs. |
+| **API and webhooks built in** | Authenticated REST and SSE under `/v1/*` with an OpenAPI 3.1 spec, plus a crash-safe outbox of HMAC-SHA256-signed webhooks with secret rotation. |
+| **Built for operators** | Hardened systemd units (`Type=notify` with a watchdog), `SIGHUP` reloads, zero-downtime listener handover, Prometheus `/metrics`, and the `ruststratum-ctl` management CLI. |
 
 ### Stratum V2 (opt-in)
 
@@ -71,11 +77,7 @@ Each mode gets its own guide in the documentation, published with the source.
 
 ## Project status
 
-| Legend | Meaning |
-|---|---|
-| ✅ | Covered by unit and integration tests |
-| 🧪 | Implemented; live proof under way |
-| ⏳ | Planned |
+**Status key:** ✅ Covered by unit and integration tests &nbsp;·&nbsp; 🧪 Implemented; live proof under way &nbsp;·&nbsp; ⏳ Planned
 
 | Subsystem | Status | Notes |
 |---|:---:|---|
@@ -98,11 +100,17 @@ Each mode gets its own guide in the documentation, published with the source.
 
 > The source code isn't published here yet, so these steps show how RustStratum will be built and run. They become live with the first source export.
 
+### 1. Build
+
 ```bash
 git clone https://github.com/RustStratum/ruststratum.git
 cd ruststratum
-cargo build --release --locked              # Rust 1.100, pinned in the repository
-cargo build --release --locked --features sv2   # optional: Stratum V2 mining protocol
+
+# Rust 1.100, pinned in the repository
+cargo build --release --locked
+
+# Optional Stratum V2 mining protocol
+cargo build --release --locked --features sv2
 ```
 
 | Binary | Purpose |
@@ -111,48 +119,67 @@ cargo build --release --locked --features sv2   # optional: Stratum V2 mining pr
 | `ruststratum-ctl` | Operator CLI for the control socket and offline maintenance |
 | `ruststratum-test-miner` | Synthetic Stratum V1 load and regtest verification miner |
 
+### 2. Configure and run
+
 ```bash
-./target/release/ruststratum print-default-config --mode solo > solo.toml   # starter config
-./target/release/ruststratum check-config --config ./solo.toml             # validate
-./target/release/ruststratum run --config ./solo.toml                      # start
-./target/release/ruststratum-ctl --instance main status                    # inspect
+# Generate a starter configuration
+./target/release/ruststratum print-default-config --mode solo > solo.toml
+
+# Edit solo.toml with your node connection and payout address, then validate
+./target/release/ruststratum check-config --config ./solo.toml
+
+# Start the daemon
+./target/release/ruststratum run --config ./solo.toml
+
+# Inspect the instance
+./target/release/ruststratum-ctl --instance main status
 ```
 
 The source export will also include ready-made configurations for every mode and systemd, Prometheus and Caddy assets.
 
 ## Documentation
 
-Full guides are written and will be published here with the source:
+Full guides are written and will be published here with the source.
 
-- **Installation**: static musl tarballs, `.deb`/`.rpm` packages, systemd
-- **Configuration** and a key-by-key **Configuration Reference**
-- **Operating Modes**: the seven modes and how to wire them
-- **Operations** and **Monitoring & Health**: supervision, solve retention, metrics, alerting
-- **Control API** (JSON-RPC 2.0 over a Unix socket) and **HTTP API** with an OpenAPI 3.1 spec
-- **Webhooks**: event catalogue, HMAC-SHA256 signing, rotation, durable outbox
-- **Sharelog Specification** and **Log Events** catalogue
-- **Security Hardening**, **Upgrading**, **Upgrade & Rollback** and **Verifying Releases**
+| Area | Guides |
+|---|---|
+| **Get running** | Installation: static musl tarballs, `.deb` / `.rpm` packages and systemd; configuration and the key-by-key configuration reference |
+| **Choose a topology** | The seven operating modes and how to wire them |
+| **Operate the pool** | Operations, monitoring, health checks, systemd supervision, solve retention, metrics and alerts |
+| **Build integrations** | Control API: JSON-RPC 2.0 over a Unix socket; HTTP REST/SSE API and OpenAPI 3.1; webhook events, HMAC-SHA256 signing, rotation and durable outbox |
+| **Inspect the evidence** | Sharelog specification and log events catalogue |
+| **Deploy with confidence** | Security hardening, upgrading, upgrade and rollback, and verifying releases |
 
 ## RustStratum and CashStratum
 
-RustStratum and **[CashStratum](https://github.com/cashstratum/cashstratum)** are sibling projects, cousins really, by the same developer:
+Two sibling projects by the same developer, with different foundations.
 
-- **CashStratum** is the production C pool. It has found blocks on Bitcoin Cash mainnet, and it is what you should run today.
-- **RustStratum** is built from scratch in Rust, with the same Bitcoin Cash focus and a fresh, memory-safe architecture. Its configuration, logs, control socket and HTTP API are its own designs. Its mining behaviour is checked against CashStratum in differential tests, so the two agree on what counts: shares, blocks and payouts.
+| Project | Role |
+|---|---|
+| **[CashStratum](https://github.com/cashstratum/cashstratum)** | The production C pool. It has found blocks on Bitcoin Cash mainnet and is what you should run today. |
+| **RustStratum** | Built from scratch in Rust, with the same Bitcoin Cash focus and a fresh, memory-safe architecture. Configuration, logs, control socket and HTTP API are its own designs. |
+
+RustStratum's mining behaviour is checked against CashStratum in differential tests, so the two agree on what counts: shares, blocks and payouts.
 
 ## Support development
 
-RustStratum is free software built in the open. If it is useful to you, or you want to see it reach production sooner, donations keep the work going. Thank you! 🙏
+**Open source. Community supported.**
 
-| Network | Accepts | Address |
-|---|---|---|
-| **Bitcoin Cash** | BCH | `bitcoincash:qpwf98m6k3ddn4yvkpgtuns6nsscaadvwc3l3y5se0` |
-| **Bitcoin** | BTC | `bc1quwu57zv9f8zv3xqa6smf0gl2mnq06jxtuk9ulv` |
-| **Ethereum** (ERC-20) | ETH · USDC · USDT · EURC | `0x8222262a6B633c7974c5d7868CFFadA690a657F3` |
-| **Solana** (SPL) | SOL · USDC · USDT · EURC | `9MjHQMdD4KHJGvn5DWqcZdzt3fFPQsuZ59aFjgvXWyBW` |
-| **BNB Smart Chain** (BEP-20) | BNB · USDC · USDT | `0x8222262a6B633c7974c5d7868CFFadA690a657F3` |
+RustStratum is free software built in the open. Donations keep the work going and help bring it closer to production. Thank you for supporting its development.
 
-Send only the listed tokens, on the listed network. QR codes for every address are on the **[donate page](https://cashstratum.com/donate/)**, which is shared with CashStratum.
+| Network and accepted assets | Donation address |
+|:---|:---|
+| <img src=".github/assets/networks/bitcoin-cash.svg" width="32" height="32" alt=""> **Bitcoin Cash**<br><sub>BCH</sub> | `bitcoincash:qpwf98m6k3ddn4yvkpgtuns6nsscaadvwc3l3y5se0` |
+| <img src=".github/assets/networks/bitcoin.svg" width="32" height="32" alt=""> **Bitcoin**<br><sub>BTC</sub> | `bc1quwu57zv9f8zv3xqa6smf0gl2mnq06jxtuk9ulv` |
+| <img src=".github/assets/networks/ethereum.svg" width="32" height="32" alt=""> **Ethereum**<br><sub>ERC-20 · ETH · USDC · USDT · EURC</sub> | `0x8222262a6B633c7974c5d7868CFFadA690a657F3` |
+| <img src=".github/assets/networks/solana.svg" width="32" height="32" alt=""> **Solana**<br><sub>SPL · SOL · USDC · USDT · EURC</sub> | `9MjHQMdD4KHJGvn5DWqcZdzt3fFPQsuZ59aFjgvXWyBW` |
+| <img src=".github/assets/networks/bnbchain.svg" width="32" height="32" alt=""> **BNB Smart Chain**<br><sub>BEP-20 · BNB · USDC · USDT</sub> | `0x8222262a6B633c7974c5d7868CFFadA690a657F3` |
+
+Send only the listed tokens, on the listed network. QR codes for every address are on the shared **[CashStratum donate page](https://cashstratum.com/donate/)**.
+
+<p align="center">
+  <a href="https://cashstratum.com/donate/"><img src=".github/assets/badges/donate.svg" alt="View donation QR codes" height="40"></a>
+</p>
 
 ## Contributing
 
@@ -167,5 +194,3 @@ Please don't report vulnerabilities in public issues. Report them privately thro
 Copyright © 2026 Shirleyson Kaisser.
 
 RustStratum is free software, licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [COPYING](COPYING) for the full text and [NOTICE](NOTICE) for the copyright notice.
-
-<sub>Keywords: Bitcoin Cash mining pool · BCH stratum server · solo mining · PROP pool · Rust mining pool · Stratum V2 · Bitaxe · ASIC · BCHN · CashAddr · open source.</sub>
