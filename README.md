@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/ruststratum-logo-horizontal-dark.png">
+  <img alt="RustStratum" src=".github/assets/ruststratum-logo-horizontal-light.png" width="640">
+</picture>
+
 # RustStratum
 
 ### A memory-safe Bitcoin Cash (BCH) Stratum server and mining pool, written in Rust
@@ -42,7 +47,7 @@ It is written from the ground up in **Rust**, with `unsafe` code forbidden acros
 | 🔀 **Seven operating modes** | `solo` and `pool` origins, authenticated TLS trunk edges (`passthrough`, `redirector`, `node`), and upstream aggregation (`proxy`, `userproxy`). |
 | 🧾 **Durable proof of every block** | `solve-record/v1` JSON records chained with SHA-256 and never deleted automatically, plus single-line JSON sharelogs. |
 | 🌐 **API and webhooks built in** | Authenticated REST and SSE under `/v1/*` with an OpenAPI 3.1 spec, plus a crash-safe outbox of HMAC-SHA256-signed webhooks with secret rotation. |
-| 🛠️ **Built for operators** | Hardened systemd units (`Type=notify` with a watchdog), `SIGHUP` reloads, zero-downtime listener handover, Prometheus `/metrics`, and the `cashstratum-ctl` management CLI. |
+| 🛠️ **Built for operators** | Hardened systemd units (`Type=notify` with a watchdog), `SIGHUP` reloads, zero-downtime listener handover, Prometheus `/metrics`, and the `ruststratum-ctl` management CLI. |
 
 ### Stratum V2 (opt-in)
 
@@ -50,18 +55,17 @@ Stratum V2 is compiled only with `--features sv2` and is **off by default**. It 
 
 ## Architecture at a glance
 
-```mermaid
-flowchart LR
-    M[ASICs · Bitaxe · rigs<br/>hashpower marketplaces] -- Stratum V1 / V2 --> E
-    subgraph RustStratum
-        E[Edge modes<br/>passthrough · redirector · node] -- TLS trunk --> O
-        O[Origin<br/>solo · pool]
-        O --> S[(solve records<br/>+ sharelogs)]
-        O --> A[HTTP API · SSE<br/>webhooks · /metrics]
-    end
-    O -- getblocktemplate<br/>submitblock · ZMQ --> N[Bitcoin Cash Node]
-    P[proxy · userproxy] -- aggregates --> U[upstream pools]
-```
+![RustStratum architecture: miners connect through optional edge modes to a pool origin and Bitcoin Cash Node, or through proxy modes to upstream pools. The origin produces mining records and exposes operator interfaces.](.github/assets/ruststratum-architecture.png)
+
+<details>
+<summary>Architecture in text</summary>
+
+- **Pool path:** miners connect directly to an origin (`solo`, `pool`) or through optional edge modes (`passthrough`, `redirector`, `node`) over a TLS trunk. The origin integrates with Bitcoin Cash Node through RPC and optional ZMQ.
+- **Proxy path:** `proxy` and `userproxy` connect miners to upstream pools.
+- **Records and interfaces:** the origin writes solve records and sharelogs, and exposes the HTTP API, SSE, signed webhooks and Prometheus metrics.
+- **Stratum V2:** optional mining protocol on supported origin listeners and proxy upstream links.
+
+</details>
 
 Each mode gets its own guide in the documentation, published with the source.
 
@@ -79,7 +83,7 @@ Each mode gets its own guide in the documentation, published with the source.
 | Operating modes (all 7) | 🧪 | `solo`, `pool`, `node`, `passthrough`, `redirector`, `proxy`, `userproxy` |
 | Behaviour compared against CashStratum (C) | 🧪 | Coinbase, share decisions, `submitblock` payloads and payout splits match in live differential runs |
 | Sharelogs and solve records | ✅ | Format, integrity chain and retention |
-| Control socket and `cashstratum-ctl` | ✅ | Protocol and CLI |
+| Control socket and `ruststratum-ctl` | ✅ | Protocol and CLI |
 | HTTP REST/SSE API (OpenAPI 3.1) | ✅ | Tested against the spec |
 | HMAC-signed webhooks | ✅ | Signing, rotation and outbox |
 | Prometheus metrics | ✅ | |
@@ -103,15 +107,15 @@ cargo build --release --locked --features sv2   # optional: Stratum V2 mining pr
 
 | Binary | Purpose |
 |---|---|
-| `cashstratum` | The mining pool / Stratum daemon |
-| `cashstratum-ctl` | Operator CLI for the control socket and offline maintenance |
-| `cashstratum-test-miner` | Synthetic Stratum V1 load and regtest verification miner |
+| `ruststratum` | The mining pool / Stratum daemon |
+| `ruststratum-ctl` | Operator CLI for the control socket and offline maintenance |
+| `ruststratum-test-miner` | Synthetic Stratum V1 load and regtest verification miner |
 
 ```bash
-./target/release/cashstratum print-default-config --mode solo > solo.toml   # starter config
-./target/release/cashstratum check-config --config ./solo.toml             # validate
-./target/release/cashstratum run --config ./solo.toml                      # start
-./target/release/cashstratum-ctl --instance main status                    # inspect
+./target/release/ruststratum print-default-config --mode solo > solo.toml   # starter config
+./target/release/ruststratum check-config --config ./solo.toml             # validate
+./target/release/ruststratum run --config ./solo.toml                      # start
+./target/release/ruststratum-ctl --instance main status                    # inspect
 ```
 
 The source export will also include ready-made configurations for every mode and systemd, Prometheus and Caddy assets.
